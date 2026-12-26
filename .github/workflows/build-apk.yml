@@ -148,16 +148,6 @@ jobs:
           retention-days: 30
 
       - name: Publish permanent GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v2.0.0
-          name: WAQT v2.0.0
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
-          files: dist/WAQT-v2.0.0-release.apk
-          fail_on_unmatched_files: true
-
-      - name: Publish permanent GitHub Release
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
