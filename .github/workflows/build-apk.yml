@@ -157,6 +157,13 @@ jobs:
           files: dist/WAQT-v2.0.0-release.apk
           fail_on_unmatched_files: true
 
+      - name: Publish permanent GitHub Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v2.0.0 dist/WAQT-v2.0.0-release.apk --title "WAQT v2.0.0" --generate-notes || gh release upload v2.0.0 dist/WAQT-v2.0.0-release.apk --clobber
+
       - name: Clean up release keystore
         if: always()
         run: rm -f "${{ github.workspace }}/my-upload-key.jks"
