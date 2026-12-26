@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -146,6 +146,16 @@ jobs:
           name: WAQT-Release-APK
           path: dist/WAQT-v2.0.0-release.apk
           retention-days: 30
+
+      - name: Publish permanent GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: WAQT v2.0.0
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: dist/WAQT-v2.0.0-release.apk
+          fail_on_unmatched_files: true
 
       - name: Clean up release keystore
         if: always()
